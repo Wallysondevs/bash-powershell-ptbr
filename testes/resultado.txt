@@ -1,0 +1,9 @@
+Resumo dos testes (testes/testar.sh, Bash e PowerShell 7)
+  pares no JSON: 51
+  testados ok (Bash e PowerShell executados): 32
+  conferidos só na sintaxe/documentação: 9
+  não executados (perigosos): 10
+  falhas: 0
+
+O log completo fica em testes/resultado-completo.txt, que não vai pro repositório
+porque mostra detalhes da máquina onde o teste rodou.

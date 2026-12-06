@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Cola de bolso com o equivalente de cada comando entre Bash e PowerShell, explicado em português simples.">
+    <title>Bash ↔ PowerShell em PT-BR</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="topo">
+      <h1>Bash ↔ PowerShell em PT-BR</h1>
+      <p class="subtitulo">Digite um comando ou o que você quer fazer e veja o equivalente no outro terminal.</p>
+      <label for="busca">Buscar comando</label>
+      <input
+        type="search"
+        id="busca"
+        name="busca"
+        placeholder="Ex.: ls, Get-ChildItem, apagar pasta…"
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="Buscar comando pelo nome, pela tarefa ou por tag"
+      >
+      <nav class="filtros" aria-label="Filtrar por categoria">
+        <button type="button" class="chip" data-cat="todos" aria-pressed="true">Todos</button>
+        <button type="button" class="chip" data-cat="arquivos" aria-pressed="false">Arquivos</button>
+        <button type="button" class="chip" data-cat="texto" aria-pressed="false">Texto</button>
+        <button type="button" class="chip" data-cat="rede" aria-pressed="false">Rede</button>
+        <button type="button" class="chip" data-cat="processos" aria-pressed="false">Processos</button>
+        <button type="button" class="chip" data-cat="pacotes" aria-pressed="false">Pacotes</button>
+        <button type="button" class="chip" data-cat="sistema" aria-pressed="false">Sistema</button>
+        <button type="button" class="chip" data-cat="perigosos" aria-pressed="false">Perigosos</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="perigosos" hidden>
+        <p>
+          Na dúvida, rode com <code>-WhatIf</code> (PowerShell) ou com
+          <code>echo</code> na frente (Bash) pra ver o que o comando faria,
+          antes de executar de verdade.
+        </p>
+      </section>
+
+      <div id="lista" class="lista" aria-live="polite"></div>
+      <p class="vazio" hidden>Nenhum comando encontrado.</p>
+    </main>
+
+    <footer class="rodape">
+      <p>Projeto open source com licença MIT. Feito para a MLH Global Hack Week: Open Source Week.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
