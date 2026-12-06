@@ -20,7 +20,7 @@ Este projeto é uma cola de bolso em **português do Brasil**: você busca pelo 
 
 - 🔎 **Busca instantânea** por comando (`ls`, `Get-ChildItem`) ou por tarefa em português ("copiar arquivo").
 - ↔️ **Equivalência lado a lado** Bash e PowerShell, com botão de copiar.
-- 🗂️ **51 pares em 7 categorias**: arquivos, texto, rede, processos, pacotes, sistema e perigosos.
+- 🗂️ **66 pares em 7 categorias**: arquivos, texto, rede, processos, pacotes, sistema e perigosos.
 - ⚠️ **Comandos perigosos**: alertas claros para coisas como `rm -rf`, `Remove-Item -Recurse` e `chmod 777`, explicando o risco e a alternativa segura.
 - 📱 **Funciona no celular**, sem instalar nada.
 - 🪶 **Zero dependências**: HTML, CSS e JavaScript puros, sem backend e sem rastreamento.
@@ -98,6 +98,12 @@ Ideias de contribuição: novos pares, explicações mais simples, correções d
 ## Feito na MLH Global Hack Week
 
 Projeto criado para a **MLH Global Hack Week: Open Source Week**.
+
+## Feito com GitHub Copilot
+
+Os 15 pares novos em `comandos.json` (link simbólico, compactar e extrair tar/zip, tamanho de pasta, histórico, portas em escuta, envio por `scp` e outros) e o botão **Comando aleatório** (atalho R, quando a busca não está em foco) foram escritos com o **GitHub Copilot CLI** (plano grátis), a partir de um prompt pedindo pares no formato já usado no projeto e um botão acessível, sem dependências novas.
+
+This part was built with the GitHub Copilot CLI (free plan): 15 new command pairs and a random-command button.
 
 ## Licença
 

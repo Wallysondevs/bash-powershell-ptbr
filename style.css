@@ -32,6 +32,17 @@
   --fonte-codigo: ui-monospace, Consolas, monospace;
   color-scheme: dark;
 }
+.card.destaque-aleatorio {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+  transition: outline-color 1.8s ease-out;
+}
+.card.destaque-aleatorio:not(:hover) {
+  animation: destaque-comando 1.8s ease-out forwards;
+}
+@keyframes destaque-comando {
+  to { outline-color: transparent; }
+}
 
 @media (prefers-color-scheme: light) {
   :root {
@@ -137,6 +148,8 @@ body {
   margin: 0.15rem 0 0;
 }
 #busca {
+  flex: 1;
+  min-width: 0;
   width: 100%;
   min-height: 44px;
   padding: 0.55rem 0.9rem;
@@ -148,8 +161,25 @@ body {
   font-size: 1rem;
 }
 #busca::placeholder { color: var(--texto-suave); opacity: 1; }
+.busca-controles {
+  display: flex;
+  gap: 0.6rem;
+  align-items: stretch;
+}
+#aleatorio {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  background: var(--chip-fundo);
+  color: var(--texto);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
 /* alinha todo o conteúdo do topo na mesma coluna dos cards */
-.topo > h1, .topo > .subtitulo, .topo > label[for="busca"], .topo > #busca, .topo > nav {
+.topo > h1, .topo > .subtitulo, .topo > label[for="busca"], .topo > .busca-controles, .topo > nav {
   width: min(100%, var(--largura));
   max-width: none;
   margin-inline: auto;
@@ -330,6 +360,8 @@ p.vazio {
   .lados { grid-template-columns: 1fr; }
   .topo { padding: 0.7rem 0.9rem 0.55rem; gap: 0.4rem; }
   .subtitulo { font-size: 0.9rem; }
+  .busca-controles { flex-wrap: wrap; }
+  #busca, #aleatorio { flex: 1 1 100%; }
   #perigosos { scroll-margin-top: 19rem; }
   main { width: min(100% - 1.5rem, var(--largura)); }
   .rodape { width: min(100% - 1.5rem, var(--largura)); }

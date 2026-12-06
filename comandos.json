@@ -1052,5 +1052,297 @@
     "alternativa": "Não execute. Se vir um comando que você não entende, peça para alguém de confiança explicar antes.",
     "testado": "nao-executar",
     "sem_copiar": true
+  },
+  {
+    "id": "link-simbolico",
+    "categoria": "arquivos",
+    "titulo": "Criar um link simbólico",
+    "bash": "ln -s destino atalho",
+    "powershell": "New-Item -ItemType SymbolicLink -Path atalho -Target destino",
+    "explicacao": "Cria um atalho que aponta para outro arquivo ou pasta, sem duplicar o conteúdo.",
+    "exemplo_bash": "ln -s pasta atalho",
+    "exemplo_powershell": "New-Item -ItemType SymbolicLink -Path atalho -Target pasta",
+    "tags": [
+      "ln",
+      "symlink",
+      "atalho",
+      "link",
+      "simbolico"
+    ],
+    "notas": "No Windows, criar links simbólicos pode exigir permissões adicionais ou o modo de desenvolvedor.",
+    "perigoso": false,
+    "testado": "sintaxe"
+  },
+  {
+    "id": "criar-tar",
+    "categoria": "arquivos",
+    "titulo": "Compactar uma pasta em TAR.GZ",
+    "bash": "tar -czf arquivo.tar.gz pasta",
+    "powershell": "tar -czf arquivo.tar.gz pasta",
+    "explicacao": "Junta os arquivos da pasta em um arquivo compactado TAR.GZ.",
+    "exemplo_bash": "tar -czf arquivo.tar.gz pasta",
+    "exemplo_powershell": "tar -czf arquivo.tar.gz pasta",
+    "tags": [
+      "tar",
+      "gzip",
+      "compactar",
+      "arquivo",
+      "pasta"
+    ],
+    "notas": "O comando tar está disponível em versões recentes do Windows e no PowerShell 7.",
+    "perigoso": false,
+    "testado": "sintaxe"
+  },
+  {
+    "id": "extrair-tar",
+    "categoria": "arquivos",
+    "titulo": "Extrair um arquivo TAR.GZ",
+    "bash": "tar -xzf arquivo.tar.gz",
+    "powershell": "tar -xzf arquivo.tar.gz",
+    "explicacao": "Descompacta o conteúdo do arquivo TAR.GZ na pasta atual.",
+    "exemplo_bash": "tar -xzf arquivo.tar.gz",
+    "exemplo_powershell": "tar -xzf arquivo.tar.gz",
+    "tags": [
+      "tar",
+      "gzip",
+      "extrair",
+      "descompactar",
+      "arquivo"
+    ],
+    "notas": "Para escolher outra pasta de destino com tar, acrescente -C pasta.",
+    "perigoso": false,
+    "testado": "sintaxe"
+  },
+  {
+    "id": "criar-zip",
+    "categoria": "arquivos",
+    "titulo": "Compactar uma pasta em ZIP",
+    "bash": "zip -r arquivo.zip pasta",
+    "powershell": "Compress-Archive -Path pasta -DestinationPath arquivo.zip",
+    "explicacao": "Cria um arquivo ZIP com a pasta e seu conteúdo.",
+    "exemplo_bash": "zip -r arquivo.zip pasta",
+    "exemplo_powershell": "Compress-Archive -Path pasta -DestinationPath arquivo.zip",
+    "tags": [
+      "zip",
+      "compress-archive",
+      "compactar",
+      "arquivo",
+      "pasta"
+    ],
+    "perigoso": false,
+    "testado": "sintaxe"
+  },
+  {
+    "id": "extrair-zip",
+    "categoria": "arquivos",
+    "titulo": "Extrair um arquivo ZIP",
+    "bash": "unzip arquivo.zip -d pasta",
+    "powershell": "Expand-Archive -Path arquivo.zip -DestinationPath pasta",
+    "explicacao": "Descompacta o conteúdo do arquivo ZIP na pasta indicada.",
+    "exemplo_bash": "unzip arquivo.zip -d pasta",
+    "exemplo_powershell": "Expand-Archive -Path arquivo.zip -DestinationPath pasta",
+    "tags": [
+      "unzip",
+      "expand-archive",
+      "extrair",
+      "descompactar",
+      "zip"
+    ],
+    "perigoso": false,
+    "testado": "sintaxe"
+  },
+  {
+    "id": "tamanho-pasta",
+    "categoria": "arquivos",
+    "titulo": "Ver o tamanho de uma pasta",
+    "bash": "du -sh pasta",
+    "powershell": "(Get-ChildItem pasta -File -Recurse | Measure-Object Length -Sum).Sum",
+    "explicacao": "Soma o tamanho dos arquivos da pasta e das subpastas. No PowerShell, o resultado é dado em bytes.",
+    "exemplo_bash": "du -sh pasta",
+    "exemplo_powershell": "(Get-ChildItem pasta -File -Recurse | Measure-Object Length -Sum).Sum",
+    "tags": [
+      "du",
+      "tamanho",
+      "pasta",
+      "espaco",
+      "measure-object"
+    ],
+    "perigoso": false,
+    "testado": "sintaxe"
+  },
+  {
+    "id": "caminho-absoluto",
+    "categoria": "arquivos",
+    "titulo": "Ver o caminho absoluto de um arquivo",
+    "bash": "realpath arquivo.txt",
+    "powershell": "(Resolve-Path arquivo.txt).Path",
+    "explicacao": "Mostra o caminho completo do arquivo, começando pela raiz do sistema.",
+    "exemplo_bash": "realpath arquivo.txt",
+    "exemplo_powershell": "(Resolve-Path arquivo.txt).Path",
+    "tags": [
+      "realpath",
+      "resolve-path",
+      "caminho",
+      "absoluto",
+      "arquivo"
+    ],
+    "perigoso": false,
+    "testado": "sintaxe"
+  },
+  {
+    "id": "permissoes-arquivo",
+    "categoria": "arquivos",
+    "titulo": "Ver as permissões de um arquivo",
+    "bash": "ls -l arquivo.txt",
+    "powershell": "Get-Acl arquivo.txt",
+    "explicacao": "Mostra as permissões e informações de acesso do arquivo sem alterá-las.",
+    "exemplo_bash": "ls -l arquivo.txt",
+    "exemplo_powershell": "Get-Acl arquivo.txt",
+    "tags": [
+      "ls",
+      "get-acl",
+      "permissoes",
+      "acesso",
+      "arquivo"
+    ],
+    "perigoso": false,
+    "testado": "ok"
+  },
+  {
+    "id": "historico-comandos",
+    "categoria": "sistema",
+    "titulo": "Ver o histórico de comandos",
+    "bash": "history",
+    "powershell": "Get-History",
+    "explicacao": "Mostra os comandos executados anteriormente nesta sessão do terminal.",
+    "exemplo_bash": "history",
+    "exemplo_powershell": "Get-History",
+    "tags": [
+      "history",
+      "get-history",
+      "historico",
+      "comandos",
+      "sessao"
+    ],
+    "perigoso": false,
+    "testado": "ok"
+  },
+  {
+    "id": "limpar-tela",
+    "categoria": "sistema",
+    "titulo": "Limpar a tela do terminal",
+    "bash": "clear",
+    "powershell": "Clear-Host",
+    "explicacao": "Limpa o texto exibido na tela sem apagar arquivos nem o histórico de comandos.",
+    "exemplo_bash": "clear",
+    "exemplo_powershell": "Clear-Host",
+    "tags": [
+      "clear",
+      "clear-host",
+      "cls",
+      "limpar",
+      "tela"
+    ],
+    "perigoso": false,
+    "testado": "ok"
+  },
+  {
+    "id": "uso-cpu",
+    "categoria": "processos",
+    "titulo": "Ver processos com maior uso de CPU",
+    "bash": "top",
+    "powershell": "Get-Process | Sort-Object CPU -Descending | Select-Object -First 10",
+    "explicacao": "No Bash, mostra processos e uso de recursos em tempo real. No PowerShell, lista os dez processos com maior tempo de CPU acumulado.",
+    "exemplo_bash": "top",
+    "exemplo_powershell": "Get-Process | Sort-Object CPU -Descending | Select-Object -First 10",
+    "tags": [
+      "top",
+      "get-process",
+      "cpu",
+      "processos",
+      "uso"
+    ],
+    "perigoso": false,
+    "testado": "sintaxe"
+  },
+  {
+    "id": "portas-escuta",
+    "categoria": "rede",
+    "titulo": "Listar portas em escuta",
+    "bash": "ss -tuln",
+    "powershell": "Get-NetTCPConnection -State Listen",
+    "explicacao": "Lista portas TCP ou UDP que estão aguardando conexões. O comando do PowerShell mostra conexões TCP.",
+    "exemplo_bash": "ss -tuln",
+    "exemplo_powershell": "Get-NetTCPConnection -State Listen",
+    "tags": [
+      "ss",
+      "get-nettcpconnection",
+      "portas",
+      "escuta",
+      "rede"
+    ],
+    "notas": "Get-NetTCPConnection está disponível no Windows.",
+    "perigoso": false,
+    "testado": "sintaxe"
+  },
+  {
+    "id": "enviar-scp",
+    "categoria": "rede",
+    "titulo": "Enviar um arquivo por SSH",
+    "bash": "scp arquivo.txt usuario@servidor:/caminho/",
+    "powershell": "scp arquivo.txt usuario@servidor:/caminho/",
+    "explicacao": "Copia um arquivo para um servidor usando uma conexão SSH criptografada.",
+    "exemplo_bash": "scp arquivo.txt usuario@servidor:/caminho/",
+    "exemplo_powershell": "scp arquivo.txt usuario@servidor:/caminho/",
+    "tags": [
+      "scp",
+      "ssh",
+      "enviar",
+      "arquivo",
+      "servidor"
+    ],
+    "notas": "Troque usuario, servidor e caminho pelos dados fornecidos pelo administrador do servidor.",
+    "perigoso": false,
+    "testado": "sintaxe"
+  },
+  {
+    "id": "versao-kernel",
+    "categoria": "sistema",
+    "titulo": "Ver a versão do sistema operacional",
+    "bash": "uname -r",
+    "powershell": "Get-CimInstance Win32_OperatingSystem | Select-Object Caption, Version",
+    "explicacao": "No Bash, mostra a versão do kernel. No PowerShell do Windows, mostra o nome e a versão do sistema operacional.",
+    "exemplo_bash": "uname -r",
+    "exemplo_powershell": "Get-CimInstance Win32_OperatingSystem | Select-Object Caption, Version",
+    "tags": [
+      "uname",
+      "kernel",
+      "get-ciminstance",
+      "versao",
+      "sistema"
+    ],
+    "notas": "O comando do PowerShell usa a classe do Windows e não está disponível em outros sistemas.",
+    "perigoso": false,
+    "testado": "sintaxe"
+  },
+  {
+    "id": "criar-alias",
+    "categoria": "sistema",
+    "titulo": "Criar um alias para um comando",
+    "bash": "alias listar='ls -la'",
+    "powershell": "Set-Alias listar Get-ChildItem",
+    "explicacao": "Cria um nome curto para chamar outro comando nesta sessão do terminal.",
+    "exemplo_bash": "alias listar='ls -la'",
+    "exemplo_powershell": "Set-Alias listar Get-ChildItem",
+    "tags": [
+      "alias",
+      "set-alias",
+      "atalho",
+      "comando",
+      "sessao"
+    ],
+    "notas": "Esses aliases valem apenas até fechar a sessão atual do terminal.",
+    "perigoso": false,
+    "testado": "sintaxe"
   }
 ]

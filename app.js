@@ -3,12 +3,15 @@
 
   const lista = document.getElementById("lista");
   const busca = document.getElementById("busca");
+  const botaoAleatorio = document.getElementById("aleatorio");
   const vazio = document.querySelector("p.vazio");
   const avisoPerigosos = document.getElementById("perigosos");
   const chips = Array.from(document.querySelectorAll(".chip[data-cat]"));
 
   let comandos = [];
   let categoria = "todos";
+  let idAleatorio = null;
+  let timerDestaque;
 
   function normalizar(texto) {
     return String(texto || "")
@@ -144,13 +147,42 @@
     lista.innerHTML = visiveis.map(cardHTML).join("");
     const temResultado = visiveis.length > 0;
     vazio.hidden = temResultado;
-    avisoPerigosos.hidden = categoria !== "perigosos";
+    avisoPerigosos.hidden = categoria !== "perigosos" &&
+      !visiveis.some(function (item) {
+        return item.perigoso && item.id === idAleatorio;
+      });
   }
 
   function ativarChip(botao) {
     chips.forEach(function (chip) {
       chip.setAttribute("aria-pressed", chip === botao ? "true" : "false");
     });
+  }
+
+  function comandoAleatorio() {
+    if (comandos.length === 0) {
+      return;
+    }
+    const item = comandos[Math.floor(Math.random() * comandos.length)];
+    busca.value = "";
+    categoria = "todos";
+    idAleatorio = item.id;
+    ativarChip(chips.find(function (chip) {
+      return chip.getAttribute("data-cat") === "todos";
+    }));
+    renderizar();
+    const card = Array.from(lista.querySelectorAll(".card")).find(function (elemento) {
+      return elemento.dataset.id === item.id;
+    });
+    if (!card) {
+      return;
+    }
+    card.scrollIntoView({ behavior: "smooth", block: "center" });
+    card.classList.add("destaque-aleatorio");
+    window.clearTimeout(timerDestaque);
+    timerDestaque = window.setTimeout(function () {
+      card.classList.remove("destaque-aleatorio");
+    }, 1800);
   }
 
   function copiar(texto, botao) {
@@ -203,6 +235,7 @@
   chips.forEach(function (chip) {
     chip.addEventListener("click", function () {
       categoria = chip.getAttribute("data-cat") || "todos";
+      idAleatorio = null;
       ativarChip(chip);
       renderizar();
       if (categoria === "perigosos") {
@@ -212,6 +245,23 @@
   });
 
   busca.addEventListener("input", renderizar);
+  botaoAleatorio.addEventListener("click", comandoAleatorio);
+
+  document.addEventListener("keydown", function (evento) {
+    const alvo = evento.target;
+    const campoEditavel = alvo.isContentEditable ||
+      alvo.matches("input, textarea, select");
+    if (
+      evento.key.toLowerCase() === "r" &&
+      !evento.ctrlKey &&
+      !evento.metaKey &&
+      !evento.altKey &&
+      !campoEditavel
+    ) {
+      evento.preventDefault();
+      comandoAleatorio();
+    }
+  });
 
   lista.addEventListener("click", function (evento) {
     const botao = evento.target.closest("button.copiar");

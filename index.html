@@ -12,15 +12,20 @@
       <h1>Bash ↔ PowerShell em PT-BR</h1>
       <p class="subtitulo">Digite um comando ou o que você quer fazer e veja o equivalente no outro terminal.</p>
       <label for="busca">Buscar comando</label>
-      <input
-        type="search"
-        id="busca"
-        name="busca"
-        placeholder="Ex.: ls, Get-ChildItem, apagar pasta…"
-        autocomplete="off"
-        spellcheck="false"
-        aria-label="Buscar comando pelo nome, pela tarefa ou por tag"
-      >
+      <div class="busca-controles">
+        <input
+          type="search"
+          id="busca"
+          name="busca"
+          placeholder="Ex.: ls, Get-ChildItem, apagar pasta…"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Buscar comando pelo nome, pela tarefa ou por tag"
+        >
+        <button type="button" id="aleatorio" aria-label="Mostrar um comando aleatório" aria-keyshortcuts="R">
+          Comando aleatório
+        </button>
+      </div>
       <nav class="filtros" aria-label="Filtrar por categoria">
         <button type="button" class="chip" data-cat="todos" aria-pressed="true">Todos</button>
         <button type="button" class="chip" data-cat="arquivos" aria-pressed="false">Arquivos</button>
