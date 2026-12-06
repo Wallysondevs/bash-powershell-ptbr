@@ -339,3 +339,51 @@ p.vazio {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Ajustes pontuais do segundo commit (cards). Não mexem no tema da Dani. */
+.lado.vazio p:not(.rotulo) {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+.copiar.copiado {
+  border-color: var(--bash);
+  color: var(--bash);
+}
+.alerta p.risco { background: var(--risco-fundo); color: var(--risco-texto); }
+.alerta p.alternativa { background: var(--alt-fundo); color: var(--alt-texto); }
+.explica code,
+.explicacao code,
+.alerta code,
+.alternativa code,
+.notas code {
+  white-space: nowrap;
+  font-family: var(--fonte-codigo);
+  font-size: 0.88em;
+  padding: 0.05em 0.3em;
+  border-radius: 4px;
+  background: var(--superficie-2);
+  color: inherit;
+}
+.notas {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 0.88rem;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tags li {
+  font-size: 0.75rem;
+  line-height: 1.2;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--borda);
+  border-radius: 99px;
+  background: var(--superficie-2);
+  color: var(--texto-suave);
+}

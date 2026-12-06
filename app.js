@@ -37,15 +37,32 @@
       .replace(/"/g, "&quot;");
   }
 
+  function comCodigo(texto) {
+    const escapado = escapar(texto).replace(/`([^`]+)`/g, "<code>$1</code>");
+    return escapado.split(/(<code>[\s\S]*?<\/code>)/g).map(function (parte) {
+      if (parte.slice(0, 6) === "<code>") {
+        return parte;
+      }
+      return parte.replace(/-[A-Za-z][A-Za-z0-9]*/g, "<code>$&</code>");
+    }).join("");
+  }
+
   function ladoHTML(item, classe, rotulo, comando, chave) {
+    if (comandoVazio(comando)) {
+      return (
+        `<div class="lado ${classe} vazio">` +
+        `<p class="rotulo">${rotulo}</p>` +
+        `<p>Sem equivalente direto</p>` +
+        `</div>`
+      );
+    }
     const botao = podeCopiar(item, chave)
       ? `<button type="button" class="copiar" data-cmd="${escapar(comando)}" aria-label="Copiar comando ${rotulo}">Copiar</button>`
       : "";
-    const exibido = comandoVazio(comando) ? "—" : comando;
     return (
       `<div class="lado ${classe}">` +
       `<p class="rotulo">${rotulo}</p>` +
-      `<pre><code>${escapar(exibido)}</code></pre>` +
+      `<pre><code>${escapar(comando)}</code></pre>` +
       botao +
       `</div>`
     );
@@ -55,11 +72,32 @@
     if (!item.perigoso) {
       return "";
     }
-    const risco = item.alerta ? `<p><strong>Risco:</strong> ${escapar(item.alerta)}</p>` : "";
-    const alternativa = item.alternativa
-      ? `<p><strong>Alternativa:</strong> ${escapar(item.alternativa)}</p>`
+    const textoRisco = item.alerta || item.risco;
+    const textoAlt = item.alternativa;
+    const risco = textoRisco
+      ? `<p class="risco"><strong>Risco:</strong> ${comCodigo(textoRisco)}</p>`
+      : "";
+    const alternativa = textoAlt
+      ? `<p class="alternativa"><strong>Alternativa:</strong> ${comCodigo(textoAlt)}</p>`
       : "";
     return `<div class="alerta">${risco}${alternativa}</div>`;
+  }
+
+  function notasHTML(item) {
+    if (!item.notas) {
+      return "";
+    }
+    return `<p class="notas">${comCodigo(item.notas)}</p>`;
+  }
+
+  function tagsHTML(item) {
+    if (!Array.isArray(item.tags) || item.tags.length === 0) {
+      return "";
+    }
+    const itens = item.tags.map(function (tag) {
+      return `<li>${escapar(tag)}</li>`;
+    }).join("");
+    return `<ul class="tags" aria-label="Tags">${itens}</ul>`;
   }
 
   function cardHTML(item) {
@@ -71,8 +109,10 @@
       ladoHTML(item, "bash", "Bash", item.bash, "bash") +
       ladoHTML(item, "ps", "PowerShell", item.powershell, "ps") +
       `</div>` +
-      `<p class="explica">${escapar(item.explicacao)}</p>` +
+      `<p class="explica">${comCodigo(item.explicacao)}</p>` +
       alertaHTML(item) +
+      notasHTML(item) +
+      tagsHTML(item) +
       `</article>`
     );
   }
@@ -104,10 +144,7 @@
     lista.innerHTML = visiveis.map(cardHTML).join("");
     const temResultado = visiveis.length > 0;
     vazio.hidden = temResultado;
-    const temPerigoso = visiveis.some(function (item) {
-      return item.perigoso || item.categoria === "perigosos";
-    });
-    avisoPerigosos.hidden = !temPerigoso;
+    avisoPerigosos.hidden = categoria !== "perigosos";
   }
 
   function ativarChip(botao) {
@@ -118,15 +155,19 @@
 
   function copiar(texto, botao) {
     const original = botao.textContent;
+    window.clearTimeout(botao._timerCopia);
     function ok() {
       botao.textContent = "Copiado";
-      window.setTimeout(function () {
+      botao.classList.add("copiado");
+      botao._timerCopia = window.setTimeout(function () {
         botao.textContent = original;
+        botao.classList.remove("copiado");
       }, 1500);
     }
     function falhou() {
       botao.textContent = "Não copiou";
-      window.setTimeout(function () {
+      botao.classList.remove("copiado");
+      botao._timerCopia = window.setTimeout(function () {
         botao.textContent = original;
       }, 1500);
     }
@@ -165,7 +206,6 @@
       ativarChip(chip);
       renderizar();
       if (categoria === "perigosos") {
-        avisoPerigosos.removeAttribute("hidden");
         avisoPerigosos.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     });
